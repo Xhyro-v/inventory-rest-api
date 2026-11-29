@@ -1,12 +1,12 @@
 from fastapi import Depends, Query
 from sqlalchemy.orm import Session
 
-from app.paginations.repositories import ProductRepository, StockHistoryRepository
-from app.paginations.services import ProductService, StockService
+from app.paginations.repositories import ProductRepository, StockHistoryRepository, OrderHistoryRepository
+from app.paginations.services import ProductService, StockHistoryService, OrderHistoryService
 from app.db.session import get_db
 
 
-# --- Pagination query parameters (dipakai SEMUA endpoint list) ---
+# --- Pagination query parameters  ---
 class PaginationParams:
     def __init__(
         self,
@@ -22,8 +22,11 @@ def get_product_service(db: Session = Depends(get_db)) -> ProductService:
     return ProductService(ProductRepository(db))
 
 
-def get_stock_service(db: Session = Depends(get_db)) -> StockService:
-    return StockService(StockHistoryRepository(db))
+def get_stock_service(db: Session = Depends(get_db)) -> StockHistoryService:
+    return StockHistoryService(StockHistoryRepository(db))
+
+def get_order_service(db: Session = Depends(get_db)) -> OrderHistoryService:
+    return OrderHistoryService(OrderHistoryRepository(db))
 
 
 # def get_customer_service(db: Session = Depends(get_db)) -> CustomerService:

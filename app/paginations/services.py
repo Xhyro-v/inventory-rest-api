@@ -5,13 +5,14 @@ from pydantic import BaseModel
 
 from app.products.models import Product 
 from app.inventory.models import StockHistory
+from app.orders.models import OrderHistory
 
 from app.paginations.repositories import (
     BaseRepository,
-    OrderRepository,
     ModelT,
     ProductRepository,
-    StockHistoryRepository
+    StockHistoryRepository,
+    OrderHistoryRepository
 )
 from app.paginations.schemas import (
     PaginatedResponse,
@@ -20,7 +21,7 @@ from app.paginations.schemas import (
 
 from app.products.schemas import ProductResponse
 
-from app.inventory.schemas import StockHistoryResponse
+from app.inventory.schemas import StockHistoryResponse, OrderHistoryResponse
 
 SchemaT = TypeVar("SchemaT", bound=BaseModel)
 
@@ -55,10 +56,17 @@ class ProductService(BaseService[Product, ProductResponse]):
         super().__init__(repository)
 
 
-class StockService(BaseService[StockHistory, StockHistoryResponse]):
+class StockHistoryService(BaseService[StockHistory, StockHistoryResponse]):
     schema = StockHistoryResponse
 
     def __init__(self, repository: StockHistoryRepository) -> None:
+            super().__init__(repository)
+
+
+class OrderHistoryService(BaseService[OrderHistory, OrderHistoryResponse]):
+    schema = OrderHistoryResponse
+
+    def __init__(self, repository: OrderHistoryRepository) -> None:
             super().__init__(repository)
 
 # class CustomerService(BaseService[Customer, CustomerResponse]):

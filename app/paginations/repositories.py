@@ -50,5 +50,5 @@ class StockHistoryRepository(BaseRepository[Product]):
     model = StockHistory
 
 
-class OrderRepository(BaseRepository[OrderHistory]):  # contoh resource ke-2
+class OrderHistoryRepository(BaseRepository[OrderHistory]): 
     model = OrderHistory

@@ -9,6 +9,20 @@ from app.auth.models import User
 
 from app.dependencies.auth import get_current_user, RoleChecker, allow_admin_only, allow_staff_and_admin
 
+
+
+from app.dependencies.paginations import (
+    PaginationParams,
+    get_order_service,
+    )
+from app.paginations.services import OrderHistoryService
+
+from app.paginations.schemas import PaginatedResponse
+from app.inventory.schemas import OrderHistoryResponse
+
+
+
+
 order_router = APIRouter(prefix="/orders", tags=["orders"])
 
 
@@ -41,3 +55,19 @@ def cancell_order_status(
 
 ):
     return services.cancell_order(db, order_id, actor)
+
+
+
+@order_router.get("", response_model=PaginatedResponse[OrderHistoryResponse])
+def get_list_order_history(
+        params: PaginationParams = Depends(),
+        service: OrderHistoryService = Depends(get_order_service),
+        access = Depends(allow_admin_only)
+):
+        """
+        - **page** (int, default: `1`): Page number.
+        - **limit** (int, default: `10`): Total data.
+        """
+        return service.paginate(params.page, params.limit)
+
+
