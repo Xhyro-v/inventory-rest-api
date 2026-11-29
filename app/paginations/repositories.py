@@ -4,13 +4,12 @@ from typing import Generic, TypeVar
 from sqlalchemy import ColumnElement, func, select
 from sqlalchemy.orm import Session
 
-# Model diimport dari project Anda (sesuaikan path-nya)
 from app.products.models import Product
 from app.orders.models import OrderHistory
 from app.inventory.models import StockHistory
 
 # ======================= GENERIK =======================
-ModelT = TypeVar("ModelT")  # model ORM apa pun yang punya kolom `id`
+ModelT = TypeVar("ModelT") 
 
 
 class BaseRepository(Generic[ModelT]):
@@ -45,6 +44,10 @@ class BaseRepository(Generic[ModelT]):
 # ======================= PER RESOURCE =======================
 class ProductRepository(BaseRepository[Product]):
     model = Product
+
+
+class StockHistoryRepository(BaseRepository[Product]):
+    model = StockHistory
 
 
 class OrderRepository(BaseRepository[OrderHistory]):  # contoh resource ke-2

@@ -3,12 +3,15 @@ from typing import Generic, TypeVar
 
 from pydantic import BaseModel
 
-from app.products.models import Product  # sesuaikan path model project Anda
+from app.products.models import Product 
+from app.inventory.models import StockHistory
+
 from app.paginations.repositories import (
     BaseRepository,
     OrderRepository,
     ModelT,
     ProductRepository,
+    StockHistoryRepository
 )
 from app.paginations.schemas import (
     PaginatedResponse,
@@ -16,6 +19,8 @@ from app.paginations.schemas import (
 )
 
 from app.products.schemas import ProductResponse
+
+from app.inventory.schemas import StockHistoryResponse
 
 SchemaT = TypeVar("SchemaT", bound=BaseModel)
 
@@ -49,6 +54,12 @@ class ProductService(BaseService[Product, ProductResponse]):
     def __init__(self, repository: ProductRepository) -> None:
         super().__init__(repository)
 
+
+class StockService(BaseService[StockHistory, StockHistoryResponse]):
+    schema = StockHistoryResponse
+
+    def __init__(self, repository: StockHistoryRepository) -> None:
+            super().__init__(repository)
 
 # class CustomerService(BaseService[Customer, CustomerResponse]):
 #     schema = CustomerResponse
