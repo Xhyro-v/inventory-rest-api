@@ -41,3 +41,14 @@ class OrderRead(BaseModel):
 
 class UpdateStatusOrder(BaseModel):
     status: OrderStatus
+
+
+class OrderResponse(BaseModel):
+    id: int
+    customer_id: int
+    total_amount: int
+    status: OrderStatus
+    created_at: datetime
+    updated_at: datetime
+
+

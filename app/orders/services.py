@@ -232,6 +232,16 @@ def cancell_order(
     return change_order_status(db, payload, order_id, actor)
 
 
-
+def get_order_by_id(
+        db: Session,
+        order_id: int
+):
+    order = get_by_id(db, order_id)
+    if order is None:
+        raise HTTPException(
+            status.HTTP_404_NOT_FOUND,
+            detail="order not found"
+        )
+    return order
 
 

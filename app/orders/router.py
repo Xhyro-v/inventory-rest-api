@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.dependencies.auth import get_current_user 
 from app.db.session import get_db
 from app.orders import services
-from app.orders.schemas import OrderCreate, OrderRead, UpdateStatusOrder
+from app.orders.schemas import OrderCreate, OrderRead, UpdateStatusOrder, OrderResponse
 from app.auth.models import User
 
 from app.dependencies.auth import get_current_user, RoleChecker, allow_admin_only, allow_staff_and_admin
@@ -23,7 +23,7 @@ from app.inventory.schemas import OrderHistoryResponse
 
 
 
-order_router = APIRouter(prefix="/orders", tags=["orders"])
+order_router = APIRouter(prefix="/orders", tags=["Orders"])
 
 
 @order_router.post("", response_model=OrderRead, status_code=status.HTTP_201_CREATED)
@@ -57,6 +57,13 @@ def cancell_order_status(
     return services.cancell_order(db, order_id, actor)
 
 
+@order_router.get("/{order_id}", response_model=OrderResponse)
+def get_order_by_order_id(
+     order_id: int,
+     db: Session = Depends(get_db)
+):
+     return services.get_order_by_id(db, order_id)
+
 
 @order_router.get("", response_model=PaginatedResponse[OrderHistoryResponse])
 def get_list_order_history(
@@ -69,5 +76,4 @@ def get_list_order_history(
         - **limit** (int, default: `10`): Total data.
         """
         return service.paginate(params.page, params.limit)
-
 
