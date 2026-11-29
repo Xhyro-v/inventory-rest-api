@@ -1,7 +1,10 @@
 Scope/
+problem-to-solve/
 
 .vscode/
 
 __pycache__/
 
 .env
+
+
